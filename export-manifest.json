@@ -1,5 +1,5 @@
 {
-  "content_sha256": "50c5b27405173922928c8d268b5880e581c411359f2442b682e64a9781d1f8bd",
+  "content_sha256": "0ed999c03bbe9ca57f32b01d161d7d4d2f16af77b42f0ba8c057cf10df38286b",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "2a389af362b07ad1a432bf6855e70a87514f9620e38146631daff5f5f1b71cba",
+      "sha256": "b2ba66e18be8e78d57f66ed4e4d85be5816d5823a4dd1e3c1d5441040fc2dd58",
       "source_blob": null
     },
     {
@@ -164,85 +164,85 @@
       "source_blob": "8750c01475c9dc6b1b274efb87f021b37c7d0f2f"
     },
     {
-      "bytes": 708986,
+      "bytes": 709138,
       "mode": "100644",
       "path": "visual_proof/guide.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "5187005d26d34f5ba458f775321b246385fb02df64d456e5472cb483ae8d6d03",
-      "source_blob": "80e4c861b37f937533c99fa3967b57268e70db8e"
+      "sha256": "8a82efd40bb4c5046de06152b8a417c97819e274d063f641c318492196a741d2",
+      "source_blob": "9b907a3b153cb2057dfc8ccd3579780ff21dfd1d"
     },
     {
-      "bytes": 21305,
+      "bytes": 21402,
       "mode": "100644",
       "path": "visual_proof/guide.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "b7691cebc2293f52ae06bc4fd3910f169a0e77d6b358c9065f3f0d5f39de3c2e",
-      "source_blob": "5fef51bfae45890e67302edd45e8231f141a3cb4"
+      "sha256": "0b479626c1becc9d875f7dbfd08e6dd8efe5013d57957bbed7b00cd7b900a386",
+      "source_blob": "aa407792dc350ec27633431d2218eeb28a3569e7"
     },
     {
-      "bytes": 164499,
+      "bytes": 171233,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "23b67b88942e5ba2156006576a6e9af4c5caec4f4394a2d9243ce1b0da63a40f",
-      "source_blob": "78feaf6ec81ea91e47a3be3b941c2af9ea5dd506"
+      "sha256": "5610736e68bd4b84da3640ee0ea081003f85087e5b928200e22c9f181dffdd85",
+      "source_blob": "d698d33f53a1fcabd49e651f6d0296dbe87719f2"
     },
     {
-      "bytes": 325000,
+      "bytes": 322583,
       "mode": "100644",
       "path": "visual_proof/pages/page-2.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "f50b4d430859fbca86711ebb8ee719a7fcd43d81c207567ce5453b07ec4619ce",
-      "source_blob": "5983357a4eb17f7b0501121451908a0ce35206a1"
+      "sha256": "dbf90c3be47db6feee443294ebb960b5ca28aa4fd7a1d0c7ce27ed41bd3b19bb",
+      "source_blob": "72576ede9e63ba0f2ff08a6f7960062c267e6e4a"
     },
     {
-      "bytes": 326523,
+      "bytes": 328375,
       "mode": "100644",
       "path": "visual_proof/pages/page-3.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "fa518b529ef15fa47937a72a35232396ee8211f63f7ffdf9d630dfd778ccad40",
-      "source_blob": "c28f07fff202d3b8c1989107eed7f10746384d7d"
+      "sha256": "a7c4dc68c811eeb2400175e3ee93c67f32690df1c83b1dbb9c77d8cac066ce0b",
+      "source_blob": "088078b7b9050ef655a22312a85ddcfd080cdd5d"
     },
     {
-      "bytes": 299406,
+      "bytes": 295865,
       "mode": "100644",
       "path": "visual_proof/pages/page-4.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "ff365e14e76405d1c9c81c0f3fa26d94ae68d60a4f2eb396e80e7032aa7fde38",
-      "source_blob": "7f08fa28e825938eb715ebc90d21b3f60efbecf8"
+      "sha256": "f940307ecf918cda9a6e4fcf1cc3515c78dee29cbb38b632155abb1761a48edc",
+      "source_blob": "2edaa5540571521a4e72cd4ea9c0e1b2bc5a319d"
     },
     {
-      "bytes": 395259,
+      "bytes": 397508,
       "mode": "100644",
       "path": "visual_proof/pages/page-5.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "b30d8750c9b783bab62dd8704647a4b263d6cde8f81011f062ed792572a197cd",
-      "source_blob": "de448d10e3cc7798bc8ed422f00d035a76a91e58"
+      "sha256": "5efbee1229c66a17a8e6b2728c002ab68d67e8ad67b9e44fa68251f13e06e5f1",
+      "source_blob": "63cf057975b201a67440861e29458afe12199a83"
     },
     {
-      "bytes": 311048,
+      "bytes": 312716,
       "mode": "100644",
       "path": "visual_proof/pages/page-6.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "f14f6faf22aea0c4be0fc8590f52ad5d3ec28c5d420c67138eaaec31aa9e25fd",
-      "source_blob": "4334b98663fbb4501dcb2a6ec023519fdf0fc270"
+      "sha256": "8e98ca6e05c1e60a66ae7f190ae0ba8da5960b0998369a18d1cf4f80835eff61",
+      "source_blob": "50462f04d3326b2fe7e96e85968b312ca931d1fd"
     },
     {
-      "bytes": 335473,
+      "bytes": 338407,
       "mode": "100644",
       "path": "visual_proof/pages/page-7.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "0516797fe48ee973bdd7c82c486e448cc063a66324a7dbe1f846d68f57334162",
-      "source_blob": "f69468bf5c80144ad802abf835511a86732a16bb"
+      "sha256": "b6b9db306c463ca5e13a76a173d7d486ec4f0085f452cd304c6e7bc1adfad5e1",
+      "source_blob": "7a533085ec90ff446633743954ebc837f9913aaf"
     }
   ],
   "github": "tavisrudd/limited-independence-leakage",

@@ -81,7 +81,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes*, December 2026.
+Tavis Rudd, *Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes*, December 2026, DOI [10.5281/zenodo.25213743](https://doi.org/10.5281/zenodo.25213743).
 
 ## License
 

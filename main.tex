@@ -15,6 +15,7 @@
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\ds}{\operatorname{dist}}
+\input{reader-annotations}
 \title{Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -24,7 +25,7 @@
 How many coordinates must be independent to control the expectation of a product? We prove that for $k$-wise independent complex variables in the unit disk, the optimal power of the total variance in the factorization error is $\lfloor k/2\rfloor$. Matching examples on the unit circle give the sharp dependence on the variance and the independence order up to absolute constants inside the power. The proof bounds the cost of reaching a given number of active coordinates and returning to the constants. Its operator form gives a threshold for pure quantum codes. At distance five and above, every continuous path of product unitaries between projectively distinct exact physical gates reaches a common time when the probability of remaining in the code is exponentially small in the distance for every input. At distance four, a product path can implement a logical Pauli with arbitrarily little leakage on every input throughout.
 \end{abstract}
 
-\section{How much independence does a product need?}
+\section{How much independence does a product need?}\label{sec:intro}
 Let \(Y_1,\ldots,Y_n\) take values in the closed complex unit disk.
 Suppose that every set of at most \(k\) coordinates is independent.
 Write
@@ -48,6 +49,7 @@ The supremum is over all such families of total variance exactly
 \((2h+1)\)-wise independence.
 \end{theorem}
 
+\ReaderPlate{4}\ReaderCites{gkm,gy,pyy}%
 For example, the smallest independence order guaranteeing
 \(D(Y)=O_r(v^{r/2})\) as \(v\downarrow0\), uniformly in \(n\),
 is \(2\lceil r/2\rceil\) for every positive integer \(r\).
@@ -101,6 +103,7 @@ subspace of qubits and a product unitary of this defect for which
 with an absolute \(c>0\).
 \end{theorem}
 
+\ReaderPlate{2}\ReaderCites{gw,hg}%
 \subsection{A threshold for pure codes}
 A physical gate is exact if it preserves the code. For a logical
 unit vector \(x\), the probability of passing a test of the original
@@ -126,6 +129,7 @@ on which the maximum leakage over all times and all inputs tends
 to zero.
 \end{theorem}
 
+\ReaderPlate{5}\ReaderInteractive{crossing}\ReaderCites{ek,he,eh,ame,ldpc}%
 The same instant works for all inputs in the upper bound, even
 when the two physical gates induce the same logical action. The
 threshold reflects the first exponent \(h\) for which the error

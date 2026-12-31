@@ -1,4 +1,4 @@
-\section{Leaving and returning to the constants}\label{sec:support}
+\section{Leaving and returning to the constants}\label{sec:support}\ReaderPartOf{thm:product}
 We prove both upper bounds by comparing evolutions on two Hilbert
 spaces. Only the independent space needs a decomposition by support.
 Keeping track of a possible error in its inner products will also
@@ -33,6 +33,7 @@ sum is \(\Var(L_j)\norm{f_{T\setminus\{j\}}}^2\).
 Sum over \(T\) and then over the incoming sets to obtain
 \eqref{eq:raise}. The same proof applies to \(L^*\).
 
+\ReaderScope{par:comparison-lemma}{Comparison lemma}%
 \begin{lemma}[Comparison on low levels]\label{lem:comparison}
 Let \(G\) be a bounded operator on another Hilbert space with
 \(\operatorname{Re}\langle Gx,x\rangle\le0\) for every \(x\).
@@ -47,6 +48,7 @@ Then
 \]
 \end{lemma}
 
+\ReaderPlate{3}%
 \begin{proof}
 Every orthogonal compression of \(L,G\) or their adjoints generates
 a contraction for positive time, by differentiation of squared norms.
@@ -85,7 +87,7 @@ The replacement costs at most
 The remaining integral has norm at most \(\delta R\), since
 \(q_*(1-t)\) and \(r(t)\) are orthogonal before applying \(J\).
 Taking the reference space itself with \(J=I,\delta=0\) bounds
-\(\norm{W^*e^LW-W^*q(1)}\) by \(B\). Adding proves the lemma.
+\(\norm{W^*e^LW-W^*q(1)}\) by \(B\). Adding proves the lemma.\uses{eq:raise}\ReaderScopeEnd
 \end{proof}
 
 \subsection{Two realizations of the same low levels}
@@ -175,7 +177,7 @@ of expectations average to the desired quantities. Thus
                 D(Y)\le 2(196v)^h\frac{h!}{(2h)!}
                     \le 2(49e\,v/h)^h.
 \end{equation}
-The last inequality follows by bounding
+\ReaderScope{par:support-factorial}{Factorial bound}The last inequality follows by bounding
 \(\sum_{j=h+1}^{2h}\log j\) below by \(\int_h^{2h}\log x\,dx\).
 Since \(k\le3h\), this proves the upper bound of
-Theorem~\ref{thm:product}.
+Theorem~\ref{thm:product}.\ReaderScopeEnd

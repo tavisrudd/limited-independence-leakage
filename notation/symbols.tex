@@ -1,0 +1,956 @@
+% Scoped notation definitions for the online Reader.
+
+% --- Opening / Abstract ---
+\ReaderSymbol{paper-start}{k}
+  {Independence or uniformity order}{Positive integer}
+  {Maximum number of coordinates required to be mutually independent, or sites on which reduced states are maximally mixed.}
+  {}
+  {sec:intro}
+
+% --- Section 1: Introduction and Main Theorems ---
+\ReaderUse{sec:intro}{paper-start}{k}
+\ReaderSymbol{sec:intro}{h}
+  {Pair count}{Positive integer}
+  {Half the independence order, $h=\lfloor k/2\rfloor$, which gives the sharp variance exponent in the product error.}
+  {}
+  {thm:product}
+\ReaderSymbol{sec:intro}{n}
+  {Number of coordinates or sites}{Positive integer}
+  {Total number of random variables $Y_1,\dots,Y_n$ or physical tensor factors.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{j}
+  {Site index}{Integer in $\{1,\dots,n\}$}
+  {Indexes a coordinate variable $Y_j$ or local tensor factor $\C^{q_j}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{Y}
+  {Disk random variable}{Complex random variable}
+  {A random variable (or tuple $(Y_1,\dots,Y_n)$) taking values in the closed complex unit disk.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{Y_j}
+  {Coordinate variable}{Complex random variable}
+  {The $j$th random variable in the closed complex unit disk; every set of at most $k$ coordinates is independent.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{Y_j}{Y_1}
+\ReaderAlias{sec:intro}{Y_j}{Y_n}
+\ReaderSymbol{sec:intro}{v}
+  {Total variance / trace defect}{Nonnegative real}
+  {Sum of coordinate variances $v=\sum_j \Var Y_j$; for a product unitary $U$, the total trace defect $v=\sum_j(1-|a_j|^2)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Var}
+  {Complex variance}{Functional}
+  {Mean squared distance from the expectation, $\Var Y = \E|Y-\E Y|^2$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\E}
+  {Expectation}{Linear functional}
+  {Expected value over the underlying probability law.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{D}
+  {Product factorization error}{Nonnegative real}
+  {Difference between the expectation of the product and the product of expectations, $D(Y)=|\E\prod_j Y_j-\prod_j\E Y_j|$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{X}
+  {Fair sign}{Random variable in $\{\pm 1\}$}
+  {A uniform $\pm 1$ random variable used in the $k=1$ counterexample $Y_j=e^{iX/n}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{c}
+  {Lower-bound constant}{Positive constant}
+  {Absolute positive constant inside the lower bound $(cv/k)^h$.}
+  {}
+  {thm:product}
+\ReaderSymbol{sec:intro}{C}
+  {Upper-bound constant}{Positive constant}
+  {Absolute positive constant inside the upper bound $(Cv/k)^h$.}
+  {}
+  {thm:product}
+\ReaderSymbol{sec:intro}{r}
+  {Target variance order}{Positive integer}
+  {Positive integer specifying the desired decay order $O_r(v^{r/2})$ as $v\downarrow 0$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{V}
+  {Encoding isometry}{Linear isometry}
+  {Isometry from the finite-dimensional logical space into the physical Hilbert space $\mathcal{H}=\bigotimes_{j=1}^n \C^{q_j}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{V^*}
+  {Adjoint of encoding isometry}{Linear map}
+  {Maps physical states back onto the logical space; $V^*BV$ is the code compression of $B$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{q_j}
+  {Local site dimension}{Positive integer}
+  {Dimension of the $j$th physical tensor factor $\C^{q_j}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\C}
+  {Complex numbers}{Field}
+  {The field of complex scalars.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{S}
+  {Subset of sites}{Subset of $\{1,\dots,n\}$}
+  {A subset of at most $k$ physical sites supporting a local operator $B$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{B}
+  {Local operator}{Operator on $S$}
+  {An operator supported on a subset $S$ of at most $k$ sites.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\tr}
+  {Trace}{Linear functional}
+  {Operator trace taken on the indicated subset of sites $S$ or single site $j$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{I}
+  {Identity operator}{Operator}
+  {Identity operator on the logical space.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{d}
+  {Code distance}{Positive integer}
+  {Minimum weight of an operator with nonscalar compression; a pure code of distance $d$ is $(d-1)$-uniform.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{U}
+  {Product unitary}{Unitary operator}
+  {A tensor product of single-site unitaries $U=\bigotimes_j U_j$ on $\mathcal{H}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{U_j}
+  {Local unitary factor}{Unitary on $\C^{q_j}$}
+  {The unitary acting on site $j$ in the product gate $U=\bigotimes_j U_j$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{A}
+  {Code compression}{Operator on logical space}
+  {Compression $A(U)=V^*UV$ of a physical unitary $U$ to the logical space.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{a_j}
+  {Normalized local trace}{Complex scalar}
+  {Normalized trace $a_j=\tr(U_j)/q_j$ of the $j$th local unitary factor, lying in the closed unit disk.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{a}
+  {Product of local traces}{Complex scalar}
+  {Scalar target $a=\prod_j a_j$ for the compression $A(U)$ of a product unitary.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{z}
+  {Complex scalar}{Element of $\C$}
+  {Complex scalar parameter in the distance $\inf_{z\in\C}\norm{A(U)-zI}$ to scalar operators.}
+  {}
+  {thm:compression}
+\ReaderSymbol{sec:intro}{x}
+  {Logical input vector}{Unit vector}
+  {A unit vector in the logical space whose code survival after applying $U$ is $\norm{A(U)x}^2$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{s}
+  {Best code survival}{Real in $[0,1]$}
+  {Maximum survival probability $s(U)=\norm{A(U)}^2$ over all unit logical inputs.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{T}
+  {Product unitary path}{Continuous map}
+  {Continuous path $T:[0,1]\to U(\mathcal{H})$ of product unitaries between exact physical gates.}
+  {}
+  {thm:threshold}
+\ReaderSymbol{sec:intro}{t}
+  {Path parameter}{Real in $[0,1]$}
+  {Time coordinate along the continuous product path $T(t)$.}
+  {}
+  {thm:threshold}
+\ReaderSymbol{sec:intro}{k_e}
+  {Even uniformity order}{Even integer}
+  {Largest even integer not exceeding $k$, defined by $k_e=2\lfloor k/2\rfloor=2h$.}
+  {}
+  {thm:threshold}
+\ReaderSymbol{sec:intro}{Z}
+  {Logical Pauli Z}{Unitary operator}
+  {Single-qubit diagonal Pauli operator with eigenvalues $+1$ and $-1$.}
+  {}
+  {thm:threshold}
+\ReaderSymbol{sec:intro}{U(\mathcal H)}
+  {Unitary group}{Lie group}
+  {Group $U(\mathcal{H})$ of unitary operators on the physical Hilbert space $\mathcal{H}$.}
+  {}
+  {thm:threshold}
+
+% --- Section 2: Support decomposition and comparison ---
+\ReaderUse{sec:support}{paper-start}{k}
+\ReaderUse{sec:support}{sec:intro}{h}
+\ReaderUse{sec:support}{sec:intro}{j}
+\ReaderUse{sec:support}{sec:intro}{v}
+\ReaderUse{sec:support}{sec:intro}{V}
+\ReaderUse{sec:support}{sec:intro}{V^*}
+\ReaderUse{sec:support}{sec:intro}{I}
+\ReaderUse{sec:support}{sec:intro}{U}
+\ReaderUse{sec:support}{sec:intro}{U_j}
+\ReaderUse{sec:support}{sec:intro}{a}
+\ReaderUse{sec:support}{sec:intro}{\Var}
+\ReaderUse{sec:support}{sec:intro}{\E}
+\ReaderUse{sec:support}{sec:intro}{D}
+\ReaderUse{sec:support}{sec:intro}{Y}
+\ReaderSymbol{sec:support}{S}
+  {Active coordinate subset}{Subset of coordinates}
+  {Subset of coordinates carrying mean-zero factors in the orthogonal tensor decomposition of the independent product space.}
+  {}
+  {sec:support}
+\ReaderSymbol{par:comparison-lemma}{V}
+  {Target isometry}{Linear isometry}
+  {Abstract isometry $V=JW$ embedding the auxiliary Hilbert space into the target Hilbert space.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{par:comparison-lemma}{V^*}
+  {Adjoint of target isometry}{Linear map}
+  {Adjoint of the abstract isometry $V=JW$ in Lemma~\ref{lem:comparison}.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{par:comparison-lemma}{I}
+  {Reference-space identity}{Identity operator}
+  {Identity operator on the independent product $L^2$ space or its low-level subspace through level $h$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{par:support-factorial}{j}
+  {Factorial summation index}{Integer in $\{h+1,\dots,2h\}$}
+  {Dummy summation index in $\sum_{j=h+1}^{2h}\log j$ for the factorial lower bound.}
+  {}
+  {par:support-factorial}
+\ReaderSymbol{sec:support}{L}
+  {Reference generator}{Multiplication operator}
+  {Multiplication by $\sum_j L_j$ on the independent product $L^2$ space.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{L_j}
+  {Local logarithm}{Bounded function}
+  {Bounded function of coordinate $j$ with nonpositive real part.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{L^*}
+  {Adjoint reference generator}{Operator}
+  {Adjoint of the reference generator $L$ on the independent product space.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{W}
+  {Constant embedding}{Isometry}
+  {Isometry embedding the auxiliary logical space as the level-zero constants of the product space.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{W^*}
+  {Adjoint constant embedding}{Linear map}
+  {Maps the independent product space to the auxiliary space by taking the constant component; $WW^*$ is the projection onto the constants.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{\sigma}
+  {Total standard deviation}{Nonnegative real}
+  {Square root of total generator variance, $\sigma^2=\sum_j\Var L_j$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{R}
+  {One-way level-h bound}{Nonnegative real}
+  {Cost of reaching level $h$ from the constants, $R=\sigma^h/\sqrt{h!}$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{B}
+  {Round-trip level-h bound}{Nonnegative real}
+  {Cost of reaching level $h$ and returning to the constants, $B=\sigma^{2h}h!/(2h)!$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{P_s}
+  {Level-s projection}{Orthogonal projection}
+  {Projection onto the sum of orthogonal subspaces supported on exactly $s$ coordinates.}
+  {}
+  {sec:support}
+\ReaderAlias{sec:support}{P_s}{P_{s-1}}
+\ReaderSymbol{sec:support}{Q}
+  {Low-level projection}{Orthogonal projection}
+  {Projection $Q=\sum_{s<h}P_s$ onto all levels strictly below $h$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{G}
+  {Target generator}{Bounded operator}
+  {Dissipative bounded generator ($\operatorname{Re}\langle Gx,x\rangle\le 0$) on the target Hilbert space.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{G^*}
+  {Adjoint target generator}{Bounded operator}
+  {Adjoint of the target generator $G$, used for the return evolution.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{J}
+  {Low-level intertwining map}{Linear operator}
+  {Maps reference levels through $h$ into the target Hilbert space, approximately isometrically with $\norm{J^*J-I}\le\delta$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{J^*}
+  {Adjoint intertwining map}{Linear operator}
+  {Adjoint of the low-level comparison map $J$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{\delta}
+  {Inner-product defect}{Nonnegative real}
+  {Upper bound on $\norm{J^*J-I}$ measuring how far $J$ departs from an isometry on levels through $h$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{q}
+  {Truncated forward evolution}{Operator-valued function}
+  {Forward evolution $q(t)=e^{tQLQ}W$ confined to levels below $h$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{q_*}
+  {Truncated adjoint evolution}{Operator-valued function}
+  {Adjoint evolution $q_*(t)=e^{tQL^*Q}W$ confined to levels below $h$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{r}
+  {Level-h forcing}{Operator-valued function}
+  {Forcing term $r(t)=(I-Q)Lq(t)$ landing on level $h$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{t}
+  {Evolution time}{Real in $[0,1]$}
+  {Time variable in the Duhamel integral connecting $t=0$ to $t=1$.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{s}
+  {Support level}{Nonnegative integer}
+  {Number of coordinates $|S|=s$ carrying a mean-zero factor.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{f}
+  {Reference function}{Function on sites}
+  {Function of at most $h$ eigenbasis indices.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{g}
+  {Second reference function}{Function on sites}
+  {Second function of at most $h$ eigenbasis indices paired with $f$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{f_{\rm diag}}
+  {Diagonalized operator}{Diagonal operator}
+  {Diagonal operator in the product eigenbasis whose entries are the values of the index function $f$ or $g$; $f_{\rm diag}^*$ is the adjoint, with entries $\bar f$.}
+  {}
+  {sec:support}
+\ReaderAlias{sec:support}{f_{\rm diag}}{f_{\rm diag}^*}
+\ReaderAlias{sec:support}{f_{\rm diag}}{g_{\rm diag}}
+\ReaderSymbol{sec:support}{\Theta}
+  {Phase logarithm}{Real random variable}
+  {Real argument of a unit phase $Y$ with variance at most $(\pi^2/3)(1-|\E Y|^2)$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{b}
+  {Mean modulus}{Real in $[0,1]$}
+  {Modulus $b=|\E Y|$ of the rotated mean of a unit phase.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{\theta}
+  {Phase angle}{Real angle}
+  {Angle variable in $[-\pi,\pi]$ for a unit phase.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{\phi}
+  {Branch center}{Real angle}
+  {Center angle in $[-\pi,\pi]$ chosen for the $2\pi$-length argument interval.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{u}
+  {Principal argument}{Real function}
+  {Principal representative modulo $2\pi$ of an angle difference $\theta-\phi$.}
+  {}
+  {sec:support}
+\ReaderSymbol{sec:support}{L_\pm}
+  {Split disk logarithms}{Bounded functions}
+  {Pair of bounded logarithms with nonpositive real parts satisfying $Y=(e^{L_+}+e^{L_-})/2$.}
+  {}
+  {lem:disk}
+\ReaderAlias{sec:support}{L_\pm}{L_+}
+\ReaderAlias{sec:support}{L_\pm}{L_-}
+\ReaderSymbol{sec:support}{z_\pm}
+  {Split disk values}{Complex functions}
+  {Piecewise-defined complex values in the annulus $[1/4,1]$ averaging to $y$.}
+  {}
+  {lem:disk}
+\ReaderSymbol{sec:support}{\mu}
+  {Rotated disk mean}{Nonnegative real}
+  {Mean $\mu=\E Y\ge 0$ after rotating a disk variable $Y$.}
+  {}
+  {lem:disk}
+\ReaderSymbol{sec:support}{y}
+  {Disk value}{Complex scalar}
+  {A possible value taken by the unit-disk variable $Y$.}
+  {}
+  {lem:disk}
+\ReaderSymbol{sec:support}{x}
+  {Vector or integration variable}{Vector / real}
+  {Hilbert-space vector in Lemma~\ref{lem:comparison}, logical vector in the definition of $J(f\otimes x)$, or real integration variable in the factorial bound.}
+  {}
+  {lem:comparison}
+\ReaderSymbol{sec:support}{T}
+  {Support subset}{Subset of size $s$}
+  {A set $T$ of $s$ active coordinates in the level-raising bound.}
+  {}
+  {sec:support}
+
+% --- Section 3: Lower bounds by moment matching ---
+\ReaderUse{sec:lower}{paper-start}{k}
+\ReaderUse{sec:lower}{sec:intro}{h}
+\ReaderSymbol{sec:lower}{j}
+  {Index}{Nonnegative integer}
+  {Indexes a physical site, a grid node $0\le j<m$, a uniform simplex variable $T_j$, or a Hamming weight $0\le j\le k$.}
+  {}
+  {sec:lower}
+\ReaderUse{sec:lower}{sec:intro}{n}
+\ReaderUse{sec:lower}{sec:intro}{v}
+\ReaderUse{sec:lower}{sec:intro}{\E}
+\ReaderSymbol{sec:lower}{Y_j}
+  {Unit phase variable}{Complex random variable}
+  {Unit phase $Y_j=e^{i\theta X_j}$ formed from the $j$th dependent fair sign $X_j$.}
+  {}
+  {sec:lower}
+\ReaderUse{sec:lower}{sec:intro}{V}
+\ReaderUse{sec:lower}{sec:intro}{V^*}
+\ReaderSymbol{sec:lower}{I}
+  {Flag-site identity}{Identity operator}
+  {Identity operator acting on the remaining (flag) physical qubits in $\bigotimes_{j=1}^N D_j\otimes I$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{S}
+  {Data site subset}{Subset of the $N$ data sites}
+  {Data portion of a set of at most $k$ sites. With the flag portion $T$ it satisfies $|S|+|T|\le k$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{\E_{p_0}}
+  {Expectation under a sign law}{Linear functional}
+  {Expected value when the sign string has the law in the subscript, $p_0$ or $p_1$.}
+  {}
+  {lem:flags}
+\ReaderAlias{sec:lower}{\E_{p_0}}{\E_{p_1}}
+\ReaderSymbol{sec:lower}{x}
+  {Function argument}{Real number}
+  {Argument of the function in the formula, such as $\arcsin x$, $f(x)$ or $\operatorname{sinc}x$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{a}
+  {Code shift}{Vector in $\F_2^L$}
+  {Shift for which the coset $a+C$ has no word of weight at most $k$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{par:lower-sinc}{a}
+  {Sinc argument}{Real number in $(0,1/32]$}
+  {The product $a=\theta D$ of the phase angle and the grid spacing.}
+  {}
+  {eq:lower-sinc}
+\ReaderSymbol{sec:lower}{e}
+  {Euler number}{Positive constant}
+  {The base of the natural logarithm.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{i}
+  {Imaginary unit}{Complex number}
+  {The square root of $-1$ in the phases $e^{i\theta X_j}$ and $\sqrt{1-u}\pm i\sqrt u$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{par:sign-pattern}{a}
+  {Number of plus signs}{Integer in $\{0,\dots,\ell\}$}
+  {Number of plus signs in the specified pattern on $\ell$ sites.}
+  {}
+  {par:sign-pattern}
+\ReaderSymbol{par:sign-pattern}{z}
+  {Falling factorial base}{Integer}
+  {The first of the $b$ factors of $(z)_b=z(z-1)\cdots(z-b+1)$.}
+  {}
+  {par:sign-pattern}
+\ReaderSymbol{par:flag-blocks}{x}
+  {Coset word}{Vector in $\F_2^L$}
+  {Word of the coset $ba+C$ that labels a basis state in $|g_b\rangle$.}
+  {}
+  {par:flag-blocks}
+\ReaderSymbol{par:flag-code}{x}
+  {Sign string}{Element of $\{\pm1\}^N$}
+  {String of $N$ signs on the data sites. It also indexes the flag states $|F_{b,x}\rangle$.}
+  {}
+  {par:flag-code}
+\ReaderSymbol{par:lower-sinc}{t}
+  {Integration variable}{Real in $[0,1]$}
+  {Real integration variable in $\operatorname{sinc} x=\int_0^1\cos(tx)\,dt$.}
+  {}
+  {par:lower-sinc}
+\ReaderSymbol{par:flags}{X_j}
+  {Fair sign coordinate}{Random variable in $\{\pm 1\}$}
+  {The $j$th sign coordinate under the $k$-wise independent fair sign law $p_0$ or $p_1$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{m}
+  {Matched independence order}{Odd integer}
+  {Set $m=2h+1$, the number of moments matched by the perturbed binomial law.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\theta}
+  {Phase angle}{Positive real}
+  {Angle $\theta=\arcsin\sqrt{v/n}$ of the unit phases $Y_j=e^{i\theta X_j}$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{D}
+  {Grid spacing}{Positive integer}
+  {Spacing $D=\lfloor\sqrt{n/m}\rfloor$ of the $m$-node interpolation grids.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{r}
+  {Grid offset}{Integer in $\{0,\dots,D-1\}$}
+  {Residue index distinguishing the $D$ disjoint interpolation grids.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{x_{rj}}
+  {Interpolation node}{Integer}
+  {The $j$th node $x_{rj}=n/2+r+(j-h)D$ on grid $r$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{B}
+  {Binomial reference count}{Random integer}
+  {Binomial random variable $B\sim\operatorname{Bin}(n,1/2)$ counting plus signs in an independent string.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{t}
+  {Binomial displacement}{Nonnegative integer}
+  {Integer displacement from the center $n/2$ of the binomial law.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{a_{rj}}
+  {Lagrange coefficient}{Real scalar}
+  {Lagrange interpolation weight of node $x_{rj}$ for evaluation at $n$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{p}
+  {Endpoint atom mass}{Positive real}
+  {Probability mass $p=(e^{-32}m/(1024n))^h$ added at the extreme count $n$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{W}
+  {Perturbed plus-sign count}{Random integer}
+  {Random count of plus signs drawn from the symmetrized moment-matched law.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{X_j}
+  {Dependent fair sign}{Random variable in $\{\pm 1\}$}
+  {The $j$th sign in a uniform string conditioned to have $W$ plus signs.}
+  {}
+  {sec:lower}
+\ReaderAlias{sec:lower}{X_j}{X_1}
+\ReaderAlias{sec:lower}{X_j}{X_n}
+\ReaderSymbol{sec:lower}{f}
+  {Cosine test function}{Real function}
+  {Function $f(x)=\cos(2\theta(x-n/2))$ whose interpolation remainders give the product error.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{s}
+  {Endpoint simplex weight}{Real in $[0,1]$}
+  {Weight assigned to node $n$ in the uniform simplex average representing the divided difference.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{T_j}
+  {Uniform simplex variable}{Random variable on $[0,1]$}
+  {Independent uniform variables on $[0,1]$ parameterizing the grid average.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{R}
+  {Sinc power baseline}{Positive real}
+  {Value $R=\operatorname{sinc}(\theta D)^{m-1}$ bounding the sinc factor in the remainder integral.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{v_0}
+  {Threshold variance}{Positive real}
+  {Base variance $v_0=m/4096$ used before appending independent phases for $v>v_0$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{u}
+  {Appended phase variance}{Real in $(0,1/2]$}
+  {Per-site variance $u=(v-v_0)/(2k)$ of the $2k$ appended independent phases.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{N}
+  {Number of data sites}{Positive integer}
+  {Number of data qubits carrying the encoded sign strings in Lemma~\ref{lem:flags}.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{p_0}
+  {First sign law}{Probability law}
+  {First $k$-wise independent fair sign law on $N$ sites.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{p_1}
+  {Second sign law}{Probability law}
+  {Second $k$-wise independent fair sign law on $N$ sites.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{p_b}
+  {Indexed sign law}{Probability law}
+  {Sign law $p_0$ or $p_1$ associated with logical basis bit $b\in\{0,1\}$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{D_j}
+  {Diagonal data gate}{Diagonal operator}
+  {Single-qubit operator diagonal in the sign basis with eigenvalues $d_j(\pm 1)$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{d_j}
+  {Diagonal eigenvalue function}{Complex function}
+  {Maps sign $x_j\in\{\pm 1\}$ to the corresponding eigenvalue of $D_j$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{x_j}
+  {Data sign coordinate}{Element of $\{\pm 1\}$}
+  {Sign label of the computational basis state on data qubit $j$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{L}
+  {Auxiliary block length}{Even positive integer}
+  {Number of qubits in one copy of the auxiliary $k$-uniform subspace.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{C}
+  {Auxiliary binary code}{Subspace of $\F_2^L$}
+  {An $L/2$-dimensional subspace of $\F_2^L$ with no nonzero word of weight $\le k$ in $C$ or $C^\perp$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{C^\perp}
+  {Dual binary code}{Subspace of $\F_2^L$}
+  {Orthogonal complement of $C$ in $\F_2^L$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{\F_2^L}
+  {Binary vector space}{Vector space}
+  {The $L$-dimensional vector space over the two-element field $\F_2$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{b}
+  {Logical basis bit}{Bit in $\{0,1\}$}
+  {Indexes the two logical basis states $|0\rangle$ and $|1\rangle$.}
+  {}
+  {lem:flags}
+\ReaderAlias{sec:lower}{b}{b'}
+\ReaderSymbol{sec:lower}{g_b}
+  {Auxiliary code state}{Unit vector}
+  {Uniform superposition $|g_b\rangle=|C|^{-1/2}\sum_{x\in ba+C}|x\rangle$ over coset $ba+C$.}
+  {}
+  {lem:flags}
+\ReaderAlias{sec:lower}{g_b}{g_{b'}}
+\ReaderSymbol{sec:lower}{F_{b,x}}
+  {Encoded flag state}{Unit vector}
+  {Orthonormal $k$-uniform flag state indexed by logical bit $b$ and sign string $x$.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{I_T}
+  {Subsystem identity}{Identity operator}
+  {Identity operator on a subset $T$ of flag sites (or $S\cup T$).}
+  {}
+  {lem:flags}
+\ReaderAlias{sec:lower}{I_T}{I_{S\cup T}}
+\ReaderSymbol{sec:lower}{\delta_{bb'}}
+  {Kronecker delta}{Indicator in $\{0,1\}$}
+  {Equals $1$ when indices coincide and $0$ otherwise.}
+  {}
+  {lem:flags}
+\ReaderAlias{sec:lower}{\delta_{bb'}}{\delta_{xx'}}
+\ReaderSymbol{sec:lower}{T}
+  {Flag site subset}{Subset of sites}
+  {Subset of at most $k$ flag sites in the partial trace computation.}
+  {}
+  {lem:flags}
+\ReaderSymbol{sec:lower}{\ell}
+  {Margin size}{Positive integer}
+  {Number of sites $\ell\le m$ in the marginal probability check.}
+  {}
+  {sec:lower}
+
+% --- Section 4: Distance threshold ---
+\ReaderUse{sec:threshold}{paper-start}{k}
+\ReaderUse{sec:threshold}{sec:intro}{k_e}
+\ReaderUse{sec:threshold}{sec:intro}{h}
+\ReaderUse{sec:threshold}{sec:intro}{j}
+\ReaderUse{sec:threshold}{sec:intro}{v}
+\ReaderUse{sec:threshold}{sec:intro}{d}
+\ReaderUse{sec:threshold}{sec:intro}{U}
+\ReaderUse{sec:threshold}{sec:intro}{A}
+\ReaderUse{sec:threshold}{sec:intro}{a_j}
+\ReaderUse{sec:threshold}{sec:intro}{s}
+\ReaderUse{sec:threshold}{sec:intro}{T}
+\ReaderUse{sec:threshold}{sec:intro}{t}
+\ReaderUse{sec:threshold}{sec:intro}{I}
+\ReaderUse{sec:threshold}{sec:intro}{Z}
+\ReaderSymbol{sec:threshold}{n}
+  {Number of signs}{Positive integer ($3M+1$)}
+  {Length of the sign strings, and number of data qubits in the distance-four code. The code also has flag qubits.}
+  {}
+  {prop:distance-four-path}
+\ReaderUse{sec:threshold}{sec:intro}{a}
+\ReaderSymbol{sec:threshold}{x}
+  {Real variable}{Real number}
+  {Integration variable in the factorial bound, or the argument in $e^{-x}\le1-x+x^2/2$ for $x\ge0$.}
+  {}
+  {eq:path-majorant}
+\ReaderSymbol{sec:threshold}{e}
+  {Euler number}{Positive constant}
+  {The base of the natural logarithm.}
+  {}
+  {eq:path-majorant}
+\ReaderSymbol{sec:threshold}{i}
+  {Imaginary unit}{Complex number}
+  {The square root of $-1$ in the phases and in $e^{i\theta S}$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{r}
+  {Mean shift}{Positive real ($1/M$)}
+  {Minus the mean of $T_L$. It makes the mean of $R_L=1+MT_L$ zero.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{D}
+  {Third-moment shift}{Positive real}
+  {The number $D=r-(3n+1)/M^3$. The third moment of $T_L$ is $-r+D$, which makes the third moment of $R_L$ zero.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{c}
+  {Mass at the fourth point}{Positive real}
+  {The probability $c=D/(L^3-L)$ of the value $L$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sub:exponential-order}{a}
+  {Degree bound}{Integer ($a\ge2$)}
+  {Largest degree of the polynomials in the Reed--Muller code. The code of the proposition has distance $d=2^{a+1}-1$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sub:exponential-order}{D}
+  {Punctured Reed--Muller code}{Binary linear code}
+  {Code obtained from $E$ by deleting the coordinate at zero from all words. It equals $C^\perp$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sub:exponential-order}{m}
+  {Number of variables}{Positive integer}
+  {Number of binary variables of the polynomial in the weight bound.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sub:exponential-order}{r}
+  {Degree bound}{Nonnegative integer}
+  {Upper bound $r\le m$ on the degree of the polynomial. Its weight is then at least $2^{m-r}$ if it is not zero.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sub:exponential-order}{g}
+  {First part}{Polynomial in $m-1$ variables}
+  {The part of the polynomial $g+x_mq$ without the variable $x_m$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sub:exponential-order}{q}
+  {Coefficient of the last variable}{Polynomial in $m-1$ variables}
+  {The factor of $x_m$ in $g+x_mq$, of degree at most $r-1$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sub:exponential-order}{x_m}
+  {Last variable}{Element of $\F_2$}
+  {Its two values cut the positions into the two slices of the induction.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{par:rm-word}{x_j}
+  {Binary variable}{Element of $\F_2$}
+  {One of the first $a$ coordinates of $\F_2^{2a+1}$.}
+  {}
+  {par:rm-word}
+\ReaderUse{sec:threshold}{sec:intro}{\E}
+\ReaderSymbol{sec:threshold}{B_h}
+  {Amplitude majorant}{Real function}
+  {Upper bound $B_h(v)=e^{-v/2}+2(\pi^2 v/3)^h h!/(2h)!$ on $\sqrt{s(U)}$ as a function of trace defect $v$.}
+  {}
+  {eq:path-majorant}
+\ReaderAlias{sec:threshold}{B_h}{B_2}
+\ReaderAlias{sec:threshold}{B_h}{B_{15}}
+\ReaderSymbol{sec:threshold}{v_*}
+  {Barrier trace defect}{Positive real}
+  {Chosen trace defect $v_*>0$ where $B_h(v_*)<1$, forcing a crossing along every continuous path.}
+  {}
+  {sec:threshold}
+\ReaderSymbol{sec:threshold}{M}
+  {Modulus parameter}{Multiple of $4$}
+  {Integer $M\ge12$ divisible by $4$. It sets the number of data qubits $n=3M+1$ and the bound on leakage.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{b}
+  {Nonzero tail mass}{Positive real}
+  {Parameter $b=(n+1)/M^2$ bounding the non-central mass of $T_L$; survival stays at least $(1-2b)^2$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{T_L}
+  {Four-point auxiliary variable}{Discrete random variable}
+  {Random variable supported on $\{-1,0,1,L\}$ for $L\in\{2,3\}$ matching the first three moments.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{R_L}
+  {Shifted sign-sum variable}{Random odd integer}
+  {Variable $R_L=1+MT_L$ whose law gives the sign sum for the distance-four construction.}
+  {}
+  {prop:distance-four-path}
+\ReaderAlias{sec:threshold}{R_L}{R_2}
+\ReaderAlias{sec:threshold}{R_L}{R_3}
+\ReaderSymbol{sec:threshold}{L}
+  {Fourth support point}{Integer in $\{2,3\}$}
+  {Distinguishes the two sign-sum laws $T_2$ and $T_3$ so their fourth moments differ.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{p_L}
+  {Probability mass at L}{Real in $[0,1]$}
+  {Probability weight $p_L=c=D/(L^3-L)$ assigned to $T_L=L$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{p_1}
+  {Probability mass at 1}{Real in $[0,1]$}
+  {Probability weight $p_1=(b-r-(L^2+L)c)/2$ assigned to $T_L=1$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{p_{-1}}
+  {Probability mass at -1}{Real in $[0,1]$}
+  {Probability weight $p_{-1}=(b+r-(L^2-L)c)/2$ assigned to $T_L=-1$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{p_0}
+  {Probability mass at 0}{Real in $[0,1]$}
+  {Central probability weight $p_0=1-p_L-p_1-p_{-1}$ assigned to $T_L=0$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{par:d4-marginals}{s}
+  {Pattern size}{Positive integer}
+  {Number of coordinates in a specified sign pattern (order of the falling factorial, $s\le 3$).}
+  {}
+  {par:d4-marginals}
+\ReaderSymbol{par:d4-marginals}{S}
+  {Sampled sign sum}{Odd integer in $[-n,n]$}
+  {Realized sum of the $n$ signs in a string, determining the counts $(n+S)/2$ and $(n-S)/2$.}
+  {}
+  {par:d4-marginals}
+\ReaderSymbol{par:rm-word}{j}
+  {Variable index}{Integer in $\{1,\dots,a\}$}
+  {Indexes the binary coordinate variable $x_j$ in the degree-$a$ polynomial $\prod_{j=1}^a(1+x_j)$.}
+  {}
+  {par:rm-word}
+\ReaderSymbol{sec:threshold}{S}
+  {Total Pauli-Z sum}{Hermitian operator}
+  {Sum $S=\sum_{j=1}^n Z_j$ of single-qubit Pauli $Z$ operators generating the distance-four path $e^{i\theta S}$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{Z_j}
+  {Single-qubit Pauli Z}{Unitary operator}
+  {Pauli $Z$ operator acting on qubit $j$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{\theta}
+  {Rotation angle}{Real in $[0,\pi/2]$}
+  {Path parameter in $e^{i\theta S}$ and the Reed--Muller transversal path $\prod_{j\in\operatorname{supp}(w)}e^{i\theta Z_j}$.}
+  {}
+  {prop:distance-four-path}
+\ReaderSymbol{sec:threshold}{E}
+  {Self-dual Reed--Muller code}{Binary linear code}
+  {Evaluation code of multilinear polynomials of degree $\le a$ on $\F_2^{2a+1}$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderAlias{sec:threshold}{E}{E^\perp}
+\ReaderSymbol{sec:threshold}{C}
+  {Shortened Reed--Muller code}{Binary linear code}
+  {Code obtained by retaining words of $E$ that vanish at zero and deleting that coordinate.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sec:threshold}{C^\perp}
+  {Dual of shortened code}{Binary linear code}
+  {Equals the punctured code $D$ with $\dim D=\dim C+1$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sec:threshold}{w}
+  {Odd-weight coset word}{Binary vector}
+  {Word $w\in D\setminus C$ of weight $d=2^{a+1}-1$ implementing logical $Z$ via $Z^w$.}
+  {}
+  {prop:distance-exponential-order}
+\ReaderSymbol{sec:threshold}{Z^w}
+  {Transversal Pauli Z}{Product unitary}
+  {Product $\prod_{j\in\operatorname{supp}(w)} Z_j$ acting as logical $Z$ on the quantum code spanned by the uniform superpositions over $C$ and $w+C$.}
+  {}
+  {prop:distance-exponential-order}
+
+% --- Section 5: Approximate independence ---
+\ReaderUse{sec:approx}{sec:intro}{h}
+\ReaderUse{sec:approx}{sec:intro}{j}
+\ReaderSymbol{sec:approx}{v}
+  {Reference total variance}{Nonnegative real}
+  {Total variance $v=\sum_j \Var X_j$ of the independent reference variables $X_j$.}
+  {}
+  {prop:approximate}
+\ReaderUse{sec:approx}{sec:intro}{n}
+\ReaderSymbol{sec:approx}{S}
+  {Support subset}{Subset of size at most h}
+  {Subset of at most $h$ coordinates indexing the exact-support component $f_S$ of $f$.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{I}
+  {Low-level identity}{Identity operator}
+  {Identity operator on reference levels through $h$ in the isometry-defect bound $\norm{J^*J-I}\le 2\epsilon\alpha^{-h}M$.}
+  {}
+  {prop:approximate}
+\ReaderUse{sec:approx}{sec:intro}{\E}
+\ReaderUse{sec:approx}{sec:intro}{\Var}
+\ReaderUse{sec:approx}{sec:intro}{r}
+\ReaderUse{sec:approx}{sec:support}{J}
+\ReaderUse{sec:approx}{sec:support}{J^*}
+\ReaderUse{sec:approx}{sec:support}{B}
+\ReaderUse{sec:approx}{sec:support}{s}
+\ReaderSymbol{sec:approx}{f}
+  {Low-level reference function}{Function on product space}
+  {Function $f=\sum_{|S|\le h}f_S$ in reference levels through $h$ on the finite-alphabet product space.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{\ell^1}
+  {L1 distance}{Metric}
+  {The $\ell^1$ distance between probability laws; total variation is half the $\ell^1$ distance.}
+  {}
+  {sec:approx}
+\ReaderSymbol{sec:approx}{X_j}
+  {Independent reference variable}{Finite-valued variable}
+  {Independent finite-valued variable in the unit disk with minimum positive marginal mass $\alpha$.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{Y_j}
+  {Approximately independent variable}{Disk variable}
+  {Unit-disk variable whose joint law on every set of at most $2h$ sites is within total variation $\epsilon$ of $X$.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{\alpha}
+  {Minimum marginal mass}{Positive real}
+  {Lower bound on every positive marginal probability of the reference variables $X_j$.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{\epsilon}
+  {Total variation error}{Nonnegative real}
+  {Maximum total variation distance between the $2h$-site marginals of $Y$ and $X$.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{M}
+  {Low-weight subset count}{Positive integer}
+  {Number of subsets of $\{1,\dots,n\}$ of size at most $h$, $M=\sum_{s=0}^h\binom{n}{s}$.}
+  {}
+  {prop:approximate}
+\ReaderSymbol{sec:approx}{f_S}
+  {Exact-support component}{Function on $S$}
+  {Component of $f$ supported on the exact coordinate subset $S$.}
+  {}
+  {prop:approximate}
+\ReaderAlias{sec:approx}{f_S}{f_T}
+\ReaderSymbol{sec:approx}{\ell}
+  {Alphabet bit length}{Positive integer}
+  {Bit length in the Lee--Viola setting with $\alpha=2^{-\ell}$.}
+  {}
+  {sec:approx}

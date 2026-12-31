@@ -1,0 +1,57 @@
+{
+  "context": "How many coordinates must be independent before the expectation of a product is close to the product of the expectations? For variables in the complex unit disk [Gopalan, Kane and Meka](source:gkm) gave a bound, and [Gopalan and Yehudayoff](source:gy) gave one for real intervals. Both ask for a large constant multiple of the power wanted in the error. This paper finds the exact price, two independent coordinates for each power of the total variance. Independence of every \\(k\\) coordinates gives the power \\(\\lfloor k/2\\rfloor\\) and no higher one. The same argument applies to products of one-site gates on quantum codes. For [pure codes](term:k-uniformity) it separates distance four from distance five.",
+  "results": [
+    ["thm:threshold", "For a pure code of distance five or more, every path of product gates between two exact gates that differ by more than a phase has a time when the survival of every input is exponentially small in the distance. At distance four, some pure codes have a path with leakage as small as desired."],
+    ["thm:product", "For \\(k\\)-wise independent variables in the unit disk with total variance \\(v\\le k\\), \\(k\\ge2\\), the largest error has order \\((v/k)^{\\lfloor k/2\\rfloor}\\), up to constants inside the power."]
+  ],
+  "guides": [{"pdf": "visual_proof/guide.pdf", "text": "Visual guide"}],
+  "matters": [
+    "A gate takes time, and the state can leave the code on the way. For a pure code of distance five or more, no path of product gates between two exact gates that differ by more than a phase avoids this. At one common time the [survival](term:code-survival) of every input is below a bound smaller than one.",
+    "The threshold comes from the power of the error and not from its constants. For small [trace defect](term:trace-defect) \\(v\\) the bound \\(e^{-v/2}\\) on the main term falls linearly. With two or three uniform sites the error is linear too and can hide the fall. With four it is quadratic.",
+    "Exponential loss is the right order. Some [pure Reed–Muller codes](result:prop:distance-exponential-order) of distance \\(d\\) have a path to a logical \\(Z\\) on which the survival of every input never falls below \\(2^{1-d}\\)."
+  ],
+  "figure": {
+    "title": "Where does the survival bound dip below one?",
+    "text": "Choose the number \\(k\\) of uniform sites and move the trace defect \\(v\\). With \\(h=\\lfloor k/2\\rfloor\\), the curve \\(B_h(v)\\) bounds the square root of the survival. For \\(k=2,3\\) it is above one for every \\(v>0\\) and says nothing. From \\(k=4\\) on it is below one on the shaded interval. Along a path of product gates, measure \\(v\\) for the gate relative to the first one. If the path joins two exact gates that differ by more than a phase, \\(v\\) takes every value in that interval."
+  },
+  "terms": {
+    "k-uniformity": {
+      "title": "Uniform subspace and pure code",
+      "text": "Let the isometry \\(V\\) encode logical states into sites of dimensions \\(q_1,\\ldots,q_n\\). Its range is \\(k\\)-uniform if \\(V^*BV=\\bigl(\\tr B/\\prod_{j\\in S}q_j\\bigr)I\\) for every set \\(S\\) of at most \\(k\\) sites and every operator \\(B\\) on \\(S\\). Equivalently, every encoded state is maximally mixed on any \\(k\\) sites. A code of distance \\(d\\) is pure if it is \\((d-1)\\)-uniform.",
+      "pictures": [],
+      "more": {"text": "Codes of maximal distance and uniform subspaces, by Huber and Grassl", "url": "https://arxiv.org/abs/1907.07733v2"}
+    },
+    "trace-defect": {
+      "title": "Trace defect",
+      "text": "For a product unitary \\(U=\\bigotimes_jU_j\\) with normalized local traces \\(a_j=\\tr(U_j)/q_j\\), the trace defect is \\(v=\\sum_j(1-|a_j|^2)\\). It is the sum over the sites of the variance of the eigenvalues of \\(U_j\\), each counted equally. It is zero exactly when every \\(U_j\\) is a scalar.",
+      "pictures": [],
+      "more": {"text": "Theorem 1.2, where the trace defect controls the error", "url": "https://tavisrudd.github.io/math-papers-summary/paper/limited-independence-leakage/read/#thm:compression"}
+    },
+    "code-survival": {
+      "title": "Survival and leakage",
+      "text": "Apply a product unitary \\(U\\) to an encoded unit vector \\(x\\) and test whether the result is still in the code. It passes with probability \\(\\norm{A(U)x}^2\\), where \\(A(U)=V^*UV\\). This is the survival of \\(x\\), and one minus it is the leakage. The best survival over all inputs is \\(s(U)=\\norm{A(U)}^2\\).",
+      "pictures": [],
+      "more": {"text": "Theorem 1.3, on survival along a path", "url": "https://tavisrudd.github.io/math-papers-summary/paper/limited-independence-leakage/read/#thm:threshold"}
+    }
+  },
+  "related": [
+    {"paper": "transversal-survival", "relation": "Exponential loss for stabilizer LDPC codes, from the weight and incidence of the checks. The codes need not be pure."},
+    {"paper": "ame-lu", "relation": "Bounds the average leakage along product paths for encoders built from absolutely maximally entangled states."},
+    {"paper": "transversal-leakage-cost", "relation": "The full tradeoff between mean and peak leakage when a fixed sum of one-site Hamiltonians implements a logical Pauli Z."},
+    {"paper": "local-circuit-traversal", "relation": "Circuits of local gates instead of product gates, and the probability they must leave outside two subspaces while moving a state between them."}
+  ],
+  "sources": {
+    "gkm": {
+      "url": "https://arxiv.org/abs/1506.04350v2",
+      "title": "Pseudorandomness via the Discrete Fourier Transform",
+      "citation": "P. Gopalan, D. M. Kane and R. Meka, arXiv:1506.04350v2 (2015)",
+      "text": "Lemma 4.1 bounds the error for products of k-wise independent variables in the complex unit disk. The power of the variance grows in proportion to k, with a constant that is not determined."
+    },
+    "gy": {
+      "url": "https://doi.org/10.4086/toc.2020.v016a017",
+      "title": "Concentration for Limited Independence via Inequalities for the Elementary Symmetric Polynomials",
+      "citation": "P. Gopalan and A. Yehudayoff, Theory of Computing 16 (2020), article 17, 1–29",
+      "text": "Theorem 4.1 gives an error of order k in the standard deviation for products of real variables, from Ck-wise independence with an unspecified constant C."
+    }
+  }
+}

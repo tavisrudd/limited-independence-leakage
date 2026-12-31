@@ -21,3 +21,4 @@
 .lil svg .lil-label { fill:var(--ink); font-size:var(--svg-small) }
 .lil svg .lil-sub { font-size:75% }
 .lil .lil-table { margin-top:.4em; font-size:var(--fs-note) }
+.lil :is(th,td) { overflow-wrap:normal }
